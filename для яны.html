@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для Яны</title>
+
+<style>
+* {
+ box-sizing: border-box;
+}
+
+body {
+ margin: 0;
+ min-height: 100vh;
+ padding: 25px 15px;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ background: linear-gradient(140deg,#effaff,#d8f3f5,#e5f8fa);
+ color: #365b65;
+ font-family: Georgia,serif;
+ overflow-x: hidden;
+}
+
+main {
+ width: 100%;
+ max-width: 650px;
+ padding: 40px 25px;
+ background: rgba(255,255,255,.86);
+ border: 1px solid white;
+ border-radius: 25px;
+ box-shadow: 0 15px 50px #398fa020;
+ text-align: center;
+}
+
+.heart {
+ font-size: 45px;
+ color: #65b9c5;
+ animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+ 50% { transform: scale(1.12); }
+}
+
+h1 {
+ font-size: 42px;
+ font-weight: normal;
+ color: #438e9e;
+ margin: 15px 0;
+}
+
+p {
+ font: 16px/1.8 Arial,sans-serif;
+ color: #64828b;
+}
+
+.decoration {
+ margin: 28px 0;
+ color: #78c5cc;
+ font-size: 22px;
+ letter-spacing: 12px;
+}
+
+button {
+ padding: 15px 24px;
+ margin: 12px 5px;
+ border: 1px solid #78c5d0;
+ border-radius: 30px;
+ background: #68b9c7;
+ color: white;
+ font-size: 15px;
+ cursor: pointer;
+ transition: .3s;
+}
+
+button:hover {
+ background: #438f9e;
+ transform: translateY(-2px);
+}
+
+.secondary {
+ background: transparent;
+ color: #438e9e;
+}
+
+.secondary:hover {
+ background: #e8f8fa;
+}
+
+#letter {
+ display: none;
+ margin-top: 30px;
+ padding: 25px;
+ background: #f3fbfc;
+ border: 1px solid #d5edf0;
+ border-radius: 18px;
+ text-align: left;
+ font-size: 16px;
+ line-height: 1.9;
+ white-space: pre-line;
+}
+
+#letter.show {
+ display: block;
+ animation: appear .7s ease;
+}
+
+@keyframes appear {
+ from {
+  opacity: 0;
+  transform: translateY(15px);
+ }
+ to {
+  opacity: 1;
+  transform: translateY(0);
+ }
+}
+
+.signature {
+ text-align: center;
+ color: #438e9e;
+ font-size: 21px;
+ margin-top: 25px;
+}
+
+footer {
+ margin-top: 35px;
+ font: 12px Arial,sans-serif;
+ color: #91b9c0;
+}
+
+.float {
+ position: fixed;
+ bottom: -40px;
+ color: #75c4d0;
+ opacity: .35;
+ pointer-events: none;
+ animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+ to {
+  transform: translateY(-110vh) rotate(30deg);
+  opacity: 0;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<div class="heart">♡</div>
+
+<h1>Для Яны</h1>
+
+<p>
+Кажется, у тебя есть одно зашифрованное послание.
+<br>
+Но если азбука Морзе победит — у меня есть запасной план.
+</p>
+
+<div class="decoration">✧ ♡ ✧</div>
+
+<p>
+Сначала попробуй разгадать открытку.
+Если станет слишком сложно, кнопка ниже поможет.
+</p>
+
+<button onclick="openLetter()">
+Ладно, сдаюсь. Покажи письмо
+</button>
+
+<button class="secondary" onclick="surprise()">
+Ещё одна мелочь
+</button>
+
+<div id="letter">
+
+Так ну короче я даже хз с чего начать, я вообще никому подобного не писал, так что это пездес как непривычно для меня пххаха.
+
+я очень рад что ты появилась в моей жизни, мне правда хорошо с тобой и я очень ценю всё что между нами есть, я хочу чтобы у нас было еще очень много встреч, воспоминаний и всякой фигни вместе.
+
+мне даже нравится как всё началось между нами, с моих угроз скрутить тебе шею из-за проигранной «шедеврокаточки в угадай страну» пхпзах. честно я вообще не ожидал что мы начнем после одной прогулки еще видеться.
+
+ты стала для меня очень важным человеком, я правда не хочу тебя терять, может я не всегда умею показывать свои чувства, но я очень сильно тебя люблю и безумно рад что ты моя девушка.
+
+и да, это мое первое подобное письмо, так шо не смейся если получилось криво, посмеешься убью наху
+
+(Ебана врот я когда писал это на листке я чуть не всрался, я на следующий день или хер пойми когда ели как сам разобрал этот шифр учитывая что я писал по русски)
+
+<div class="signature">
+Яна, я очень тебя люблю
+</div>
+
+</div>
+
+<footer>
+Сделано специально для тебя
+<br>
+♡
+</footer>
+
+</main>
+
+<script>
+
+function openLetter() {
+ document.getElementById('letter').classList.add('show');
+ document.getElementById('letter').scrollIntoView({
+  behavior:'smooth',
+  block:'start'
+ });
+}
+
+function surprise() {
+ alert('Ты очень важный для меня человек. ♡');
+}
+
+for(let i=0;i<7;i++) {
+ let h=document.createElement('div');
+ h.className='float';
+ h.textContent='♡';
+ h.style.left=Math.random()*100+'%';
+ h.style.animationDelay=Math.random()*12+'s';
+ h.style.animationDuration=(12+Math.random()*8)+'s';
+ h.style.fontSize=(15+Math.random()*15)+'px';
+ document.body.appendChild(h);
+}
+
+</script>
+
+</body>
+</html>
